@@ -1,52 +1,80 @@
-# <img src="logo.png" width="40" height="40" valign="middle"> Plant-Guard - AI Plant Disease Detector
+<div align="center">
 
-![Plant-Guard Banner](banner.svg)
+<img src="logo.png" width="200" alt="PlantGuard">
 
-> [!IMPORTANT]
-> **Plant-Guard** is a state-of-the-art AI application designed to help farmers and gardeners identify plant diseases instantly using advanced computer vision and Google's Gemini AI.
+# PlantGuard
 
-## 🌟 Key Features
+**Snap a leaf. Get a diagnosis and a cure.**
 
-- 📸 **Instant Identification**: Upload or capture a photo of an affected plant leaf to get an immediate diagnosis.
-- 🧠 **AI-Powered Analysis**: Leverages Google Gemini Vision API for highly accurate disease detection.
-- 💊 **Treatment Recommendations**: Receive detailed cure instructions, organic remedies, and chemical control methods.
-- 🛡️ **Prevention Tips**: Learn how to prevent future outbreaks with integrated agricultural best practices.
-- 🎨 **Premium UI/UX**:
-  - Dark-themed "Ronin Horror" aesthetic with glassmorphism.
-  - Smooth micro-animations and responsive design.
-  - Native camera integration for mobile use.
+</div>
 
-## 🚀 Getting Started
+![PlantGuard](docs/screenshot.png)
 
-### Prerequisites
-- A modern web browser (Chrome, Firefox, or Edge recommended).
-- Internet connection for AI analysis.
+## Overview
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Issac-Moses/Plant-Guard.git
-   ```
-2. Open `index.html` in your browser.
+PlantGuard is a browser-based plant doctor. Upload or photograph an affected leaf
+and Gemini Vision identifies the likely disease, explains the visual symptoms it
+is reading, and returns a treatment plan — organic options first, chemical
+intervention second, plus prevention advice.
 
-## 🛠️ Technology Stack
+Everything runs client-side: no backend, no upload server, no image ever leaves
+the browser except in the call to Gemini.
 
-- **Frontend**: HTML5, Vanilla CSS3, JavaScript (ES6+)
-- **AI Engine**: Google Gemini Pro Vision
-- **Design**: Custom CSS Grid/Flexbox, Noto Sans JP Typography
+## Features
 
-## 📖 How to Use
+- **Photo upload** — drag-and-drop, file picker, or live camera capture on mobile.
+- **Client-side resize** — images are downscaled before sending, so large photos
+  do not blow the request size or your data.
+- **Gemini Vision diagnosis** — disease name, confidence, observed symptoms.
+- **Treatment plan** — immediate action, organic remedy, prevention.
+- **Dark anime UI** — the same visual language as CropWise, with falling petals.
 
-1. **Upload**: Click the upload area to select a photo from your gallery or take a new one using your camera.
-2. **Analyze**: Click the **Identify Disease** button.
-3. **Review**: Read the generated Diagnosis Report, which includes the disease name, symptoms, and comprehensive treatment plans.
+## Tech Stack
 
-## 🎨 Design Philosophy
+| Layer | Choice |
+| --- | --- |
+| Markup | HTML5 |
+| Styling | Hand-written CSS3 |
+| Logic | Vanilla JavaScript (ES6+) |
+| AI | Google Gemini Vision (`gemini-1.5-flash`) |
 
-Plant-Guard features a unique **Ronin-inspired black and white aesthetic**, blending traditional Japanese elements with modern web technology. The interface is designed to be high-contrast, fast, and intuitive.
+## Getting Started
 
----
+```bash
+git clone https://github.com/Issac-Moses/Plant-Guard.git
+cd Plant-Guard
+python -m http.server 8125
+```
 
-**Developed with ❤️ by [Issac Moses](https://github.com/Issac-Moses)**
+Open <http://127.0.0.1:8125>.
 
-*Protecting the world's crops, one leaf at a time.*
+### API Key
+
+Get a free key at [Google AI Studio](https://aistudio.google.com/app/apikey) and
+set it in `app.js`:
+
+```js
+// app.js, near the top
+const API_KEY = 'your-gemini-api-key';
+```
+
+Without a key the upload UI works, but analysis will fail.
+
+> The key is used client-side and is therefore visible in the browser. Restrict
+> it to your own domain in Google Cloud Console.
+
+## Project Structure
+
+```
+Plant-Guard/
+├── index.html      # Hero, upload card, result panel
+├── styles.css      # Dark theme, petal animation
+├── app.js          # Upload handling, Gemini call, result rendering
+├── logo.png
+├── banner.svg
+└── docs/           # Screenshots
+```
+
+## License
+
+MIT © Issac Moses D
